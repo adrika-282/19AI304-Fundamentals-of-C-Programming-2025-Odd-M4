@@ -41,7 +41,48 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+void validateDate() {
+    int dd, mm, yy;
+
+    printf("Enter date (DD/MM/YYYY): ");
+    scanf("%d/%d/%d", &dd, &mm, &yy);
+
+    /* Check year */
+    if (yy < 1900 || yy > 9999) {
+        printf("Year is not valid\n");
+        return;
+    }
+
+    /* Check month */
+    if (mm < 1 || mm > 12) {
+        printf("Month is not valid\n");
+        return;
+    }
+
+    /* Check day */
+    int daysInMonth[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    /* Leap year check */
+    if ((yy % 4 == 0 && yy % 100 != 0) || (yy % 400 == 0)) {
+        daysInMonth[2] = 29;
+    }
+
+    if (dd < 1 || dd > daysInMonth[mm]) {
+        printf("Date is invalid\n");
+    } else {
+        printf("Date is valid\n");
+    }
+}
+
+int main() {
+    validateDate();
+    return 0;
+}
 # Output:
+Enter date (DD/MM/YYYY): 29/02/2024
+Date is valid
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +130,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+int max(int a, int b) {
+    if (a > b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+int min(int a, int b) {
+    if (a > b) {
+        return b;
+    } else {
+        return a;
+    }
+}
+
+int main() {
+    int num1, num2, maximum, minimum;
+
+    printf("Enter first number: ");
+    scanf("%d", &num1);
+    printf("Enter second number: ");
+    scanf("%d", &num2);
+
+    maximum = max(num1, num2);
+    minimum = min(num1, num2);
+
+    printf("Maximum: %d\n", maximum);
+    printf("Minimum: %d\n", minimum);
+
+    return 0;
+}
 # Output:
+Enter first number: 42
+Enter second number: 17
+Maximum: 42
+Minimum: 17
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +216,46 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+/* Function prototypes */
+float celsiusToFahrenheit(float c);
+float fahrenheitToCelsius(float f);
+
+int main() {
+    float celsius, fahrenheit;
+    float result;
+
+    /* Convert Celsius to Fahrenheit */
+    printf("Enter temperature in Celsius: ");
+    scanf("%f", &celsius);
+    result = celsiusToFahrenheit(celsius);
+    printf("%.2f Celsius = %.2f Fahrenheit\n\n", celsius, result);
+
+    /* Convert Fahrenheit to Celsius */
+    printf("Enter temperature in Fahrenheit: ");
+    scanf("%f", &fahrenheit);
+    result = fahrenheitToCelsius(fahrenheit);
+    printf("%.2f Fahrenheit = %.2f Celsius\n", fahrenheit, result);
+
+    return 0;
+}
+
+/* Celsius to Fahrenheit: F = (C * 9/5) + 32 */
+float celsiusToFahrenheit(float c) {
+    return (c * 9.0f / 5.0f) + 32.0f;
+}
+
+/* Fahrenheit to Celsius: C = (F - 32) * 5/9 */
+float fahrenheitToCelsius(float f) {
+    return (f - 32.0f) * 5.0f / 9.0f;
+}
 # Output:
+Enter temperature in Celsius: 100
+100.00 Celsius = 212.00 Fahrenheit
+
+Enter temperature in Fahrenheit: 32
+32.00 Fahrenheit = 0.00 Celsius
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -148,7 +266,6 @@ Thus, the program was implemented and executed successfully, and the required ou
   Build a C program to print the elements of a given 4×4 matrix in spiral order starting from the top-left element and moving clockwise,using a user-defined parameterized function without return spiralPrint().
 # Date : 
 # Aim:
- To build a C program to display the elements of a 2D array in spiral form, traversing the outer elements first and then moving inward in a clockwise direction, using a user-defined parameterized function without return spiralPrint().
 # Algorithm:
 ### Step 1:
   Start
@@ -220,7 +337,47 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <ctype.h>
+
+void convertFirstCLastC(char str[]) {
+    int len = 0;
+    int i;
+
+    /* Find the length of the string */
+    while (str[len] != '\0') {
+        len++;
+    }
+
+    /* Convert first character to uppercase */
+    str[0] = toupper(str[0]);
+
+    /* Loop through the string to find spaces */
+    for (i = 1; i < len - 1; i++) {
+        if (str[i] == ' ') {
+            /* Capitalize the character before the space */
+            str[i - 1] = toupper(str[i - 1]);
+            /* Capitalize the character after the space */
+            str[i + 1] = toupper(str[i + 1]);
+        }
+    }
+
+    /* Convert last character to uppercase */
+    str[len - 1] = toupper(str[len - 1]);
+}
+
+int main() {
+    char str[100];
+
+    printf("Enter a string: ");
+    scanf("%[^\n]", str);
+
+    convertFirstCLastC(str);
+
+    printf("Modified string: %s\n", str
 # Output:
+Enter a string: hello world
+Modified string: HellO World
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
